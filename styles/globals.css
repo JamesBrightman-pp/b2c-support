@@ -1,0 +1,87 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@font-face { font-family: "TT Commons Pro"; src: url("/fonts/TTCommonsPro-Lt.otf") format("opentype"); font-weight: 300; font-style: normal; font-display: swap; }
+@font-face { font-family: "TT Commons Pro"; src: url("/fonts/TTCommonsPro-Rg.otf") format("opentype"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "TT Commons Pro"; src: url("/fonts/TTCommonsPro-It.otf") format("opentype"); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: "TT Commons Pro"; src: url("/fonts/TTCommonsPro-Md.otf") format("opentype"); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: "TT Commons Pro"; src: url("/fonts/TTCommonsPro-Db.otf") format("opentype"); font-weight: 600; font-style: normal; font-display: swap; }
+@font-face { font-family: "TT Commons Pro"; src: url("/fonts/TTCommonsPro-Bd.otf") format("opentype"); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "TT Commons Pro"; src: url("/fonts/TTCommonsPro-BdIt.otf") format("opentype"); font-weight: 700; font-style: italic; font-display: swap; }
+@font-face { font-family: "TT Commons Pro"; src: url("/fonts/TTCommonsPro-XBd.otf") format("opentype"); font-weight: 800; font-style: normal; font-display: swap; }
+@font-face { font-family: "TT Commons Pro"; src: url("/fonts/TTCommonsPro-Blk.otf") format("opentype"); font-weight: 900; font-style: normal; font-display: swap; }
+
+:root {
+  --white: #FFFFFF;
+  --black: #000000;
+
+  --beige-100: #FFFEFA; --beige-200: #FCF8ED; --beige-300: #FAF3E1;
+  --beige-400: #F7E9CD; --beige-500: #F2DAB9; --beige-600: #DBBC95;
+
+  --lime-100: #F9FAE6; --lime-200: #F2F5C4; --lime-300: #EBF0A3;
+  --lime-400: #DBE366; --lime-500: #C8D72D; --lime-600: #ADC225;
+  --lime-700: #86A11A; --lime-800: #628011; --lime-900: #446109;
+
+  --navy-100: #DDEBED; --navy-200: #AECDD4; --navy-300: #84AEB8;
+  --navy-400: #417382; --navy-500: #163E4C; --navy-600: #123645;
+
+  --ink-100: #D5E1ED; --ink-400: #25377D; --ink-500: #000546;
+
+  --success-100: #E9F5F1; --success-300: #ABD9C4; --success-500: #4BA069; --success-700: #2A7841;
+  --error-100: #FDECEC; --error-300: #F3A4A4; --error-500: #D42626; --error-700: #9C1616;
+  --warning-100: #FFF4DC; --warning-500: #FFB950; --warning-700: #A85E00;
+
+  --fg-1: #161616;
+  --fg-2: #393939;
+  --fg-3: #5A5A5F;
+  --fg-muted: #8B8B8F;
+  --fg-disabled: #C6C6C6;
+
+  --border-subtle: #E0E0E0;
+  --border-default: #C6C6C6;
+
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-full: 9999px;
+
+  --shadow-sm: 0 1px 3px 0 rgba(16,24,40,0.10), 0 1px 2px -1px rgba(16,24,40,0.06);
+
+  --font-text: "TT Commons Pro", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --focus-ring: 0 0 0 3px rgba(200,215,45,0.55);
+}
+
+html, body {
+  font-family: var(--font-text);
+  color: var(--fg-1);
+  background: var(--beige-300);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection { background: var(--lime-500); color: var(--fg-1); }
+:focus-visible { outline: none; box-shadow: var(--focus-ring); border-radius: var(--radius-sm); }
+
+@keyframes sup-pulse {
+  0%, 100% { opacity: 0.55; }
+  50%       { opacity: 0.95; }
+}
+
+.skeleton { animation: sup-pulse 1.4s ease-in-out infinite; }
+
+.ghost-btn {
+  background: transparent;
+  border: 1.5px solid var(--border-subtle);
+}
+.ghost-btn:hover {
+  background: var(--beige-200);
+  border-color: var(--border-default);
+}
+
+.link-value { border-bottom: 1.5px solid var(--navy-300); }
+.link-value:hover { border-bottom-color: var(--navy-500); }
